@@ -1,4 +1,4 @@
-url: ~
+url: https://ahernandezv.github.io/PeruFoodComp/
 template:
   bootstrap: 5
   light-switch: true
@@ -23,8 +23,12 @@ home:
 navbar:
   structure:
     left:  [intro, reference, articles, news]
-    right: [search, lightswitch]
+    right: [search, github, lightswitch]
   components:
+    github:
+      icon: fab fa-github fa-lg
+      href: https://github.com/ahernandezv/PeruFoodComp
+      aria-label: GitHub
     intro:
       text: Get Started
       href: articles/getting-started.html

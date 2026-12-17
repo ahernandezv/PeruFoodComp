@@ -21,7 +21,7 @@ All nutritional composition data, official food codes, Spanish food names, food-
 - **Edition & Publication:** 11th digital edition (2023 digital version; reproduced March 2025), 187 pages
 - **ISBN:** `978-612-310-178-7`
 - **Legal Deposit (Biblioteca Nacional del Perú):** `N.° 2025-02396`
-- **Copyright:** © Instituto Nacional de Salud, 2025 (`https://www.ins.gob.pe`) / © Ministerio de Salud, 2025 (`https://www.minsa.gob.pe`)
+- **Copyright:** © Instituto Nacional de Salud, 2025 (<https://www.gob.pe/ins>) / © Ministerio de Salud, 2025 (<https://www.gob.pe/minsa>)
 - **Official Reproduction Authorization (PDF p. 2):**
   > *"La versión electrónica de este documento se encuentra disponible en forma gratuita en www.ins.gob.pe. Se autoriza su reproducción total o parcial, siempre y cuando se cite la fuente."*
 

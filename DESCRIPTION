@@ -6,7 +6,7 @@ Authors@R: c(
     person(
       given = "Akram",
       family = "Hernández-Vásquez",
-      email = "akram.hernandez@perufoodcomp.org",
+      email = "akram.hernandez.v@gmail.com",
       role = c("aut", "cre"),
       comment = "Software architecture, data processing and standardization, statistical and epidemiological functions, and PeruFoodComp Explorer Shiny dashboard"
     ),
@@ -82,5 +82,7 @@ Suggests:
     testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Language: en-US
-URL: https://www.ins.gob.pe
+URL: https://github.com/ahernandezv/PeruFoodComp,
+    https://ahernandezv.github.io/PeruFoodComp/
+BugReports: https://github.com/ahernandezv/PeruFoodComp/issues
 Config/roxygen2/version: 8.1.0

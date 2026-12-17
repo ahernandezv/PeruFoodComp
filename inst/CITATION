@@ -13,8 +13,8 @@ bibentry(
   publisher = "Ministerio de Salud, Instituto Nacional de Salud, Centro Nacional de Alimentaci\u00f3n, Nutrici\u00f3n y Vida Saludable",
   address = "Lima, Per\u00fa",
   isbn = "978-612-310-178-7",
-  url = "https://www.ins.gob.pe",
-  note = "Dep\u00f3sito Legal en la Biblioteca Nacional del Per\u00fa N.\u00b0 2025-02396. Fuente primaria de los datos nutricionales.",
+  url = "https://www.gob.pe/ins",
+  note = "Dep\u00f3sito Legal en la Biblioteca Nacional del Per\u00fa N.\u00b0 2025-02396. Fuente primaria de los datos nutricionales (www.ins.gob.pe).",
   textVersion = paste(
     "Reyes Garc\u00eda, M. M., G\u00f3mez S\u00e1nchez Prieto, V. I., & Espinoza Barrientos, C. M. (2023).",
     "Tablas peruanas de composici\u00f3n de alimentos (11.\u00aa ed. digital, marzo 2025).",
@@ -28,11 +28,12 @@ bibentry(
   title = "PeruFoodComp: Peruvian Food Composition Data and Analysis Tools",
   author = person("Akram", "Hern\u00e1ndez-V\u00e1squez"),
   year = "2026",
-  note = "R package version 0.1.0 (independent software implementation and PeruFoodComp Explorer Shiny dashboard)",
+  note = "R package version 0.1.0",
+  url = "https://github.com/ahernandezv/PeruFoodComp",
   textVersion = paste(
     "Hern\u00e1ndez-V\u00e1squez, A. (2026).",
     "PeruFoodComp: Peruvian Food Composition Data and Analysis Tools.",
-    "R package version 0.1.0."
+    "R package version 0.1.0. https://github.com/ahernandezv/PeruFoodComp"
   )
 )
 

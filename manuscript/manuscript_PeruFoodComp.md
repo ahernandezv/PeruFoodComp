@@ -132,6 +132,8 @@ In epidemiological surveys (such as 24-hour recalls and weighed food records), `
 ## 12. Software Availability
 
 - **Package Name:** `PeruFoodComp` (version `0.1.0`)
+- **Repository:** https://github.com/ahernandezv/PeruFoodComp
+- **Documentation Website:** https://ahernandezv.github.io/PeruFoodComp/
 - **Programming Language:** R (`>= 4.1.0`)
 - **Software License:** MIT License (applicable strictly to the R software code, statistical functions, visualizations, documentation, and Shiny dashboard)
 - **Interactive Dashboard:** `PeruFoodComp Explorer` (`PeruFoodComp::run_dashboard()`)

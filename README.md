@@ -25,9 +25,10 @@ exploration via the **PeruFoodComp Explorer** Shiny dashboard.
   Ministerio de Salud del Perú (MINSA), Instituto Nacional de Salud
   (INS), Centro Nacional de Alimentación, Nutrición y Vida Saludable
   (CENAN). 187 p. ISBN `978-612-310-178-7`. Depósito Legal BNP
-  `N.° 2025-02396`. Available free of charge at <https://www.ins.gob.pe>
-  (*“Se autoriza su reproducción total o parcial, siempre y cuando se
-  cite la fuente”*).
+  `N.° 2025-02396`. Available free of charge at <https://www.gob.pe/ins>
+  (*“La versión electrónica de este documento se encuentra disponible en
+  forma gratuita en www.ins.gob.pe. Se autoriza su reproducción total o
+  parcial, siempre y cuando se cite la fuente”*).
 - **Software Implementation:** Developed and maintained by **Akram
   Hernández-Vásquez** (MIT License applies strictly to the R software
   code, algorithms, documentation, and dashboard; it is not assigned to
@@ -68,8 +69,12 @@ mismatches):
 ## Installation
 
 ``` r
-# Install from local source tarball:
-install.packages("PeruFoodComp_0.1.0.tar.gz", repos = NULL, type = "source")
+# Install from CRAN (once accepted):
+install.packages("PeruFoodComp")
+
+# Or install the development version from GitHub:
+# install.packages("remotes")
+remotes::install_github("ahernandezv/PeruFoodComp")
 ```
 
 ------------------------------------------------------------------------
@@ -231,6 +236,7 @@ citation("PeruFoodComp")
 #> 
 #>   Hernández-Vásquez, A. (2026). PeruFoodComp: Peruvian Food Composition
 #>   Data and Analysis Tools. R package version 0.1.0.
+#>   https://github.com/ahernandezv/PeruFoodComp
 #> 
 #> Note: PeruFoodComp is an independent scientific software implementation
 #> and does not imply institutional endorsement by INS or MINSA.

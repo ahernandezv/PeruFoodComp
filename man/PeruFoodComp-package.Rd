@@ -29,16 +29,18 @@ R package (see `citation("PeruFoodComp")` and [food_citation()]).
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://www.ins.gob.pe}
+  \item \url{https://github.com/ahernandezv/PeruFoodComp}
+  \item \url{https://ahernandezv.github.io/PeruFoodComp/}
+  \item Report bugs at \url{https://github.com/ahernandezv/PeruFoodComp/issues}
 }
 
 }
 \author{
-\strong{Maintainer}: Akram Hernández-Vásquez \email{akram.hernandez@perufoodcomp.org} (Software architecture, data processing and standardization, statistical and epidemiological functions, and PeruFoodComp Explorer Shiny dashboard)
+\strong{Maintainer}: Akram Hernández-Vásquez \email{akram.hernandez.v@gmail.com} (Software architecture, data processing and standardization, statistical and epidemiological functions, and PeruFoodComp Explorer Shiny dashboard)
 
 Authors:
 \itemize{
-  \item Akram Hernández-Vásquez \email{akram.hernandez@perufoodcomp.org} (Software architecture, data processing and standardization, statistical and epidemiological functions, and PeruFoodComp Explorer Shiny dashboard)
+  \item Akram Hernández-Vásquez \email{akram.hernandez.v@gmail.com} (Software architecture, data processing and standardization, statistical and epidemiological functions, and PeruFoodComp Explorer Shiny dashboard)
 }
 
 Other contributors:

@@ -50,7 +50,7 @@ Reyes Garcia, M. M., Gomez Sanchez Prieto, V. I., & Espinoza Barrientos, C. M.
 (2023). *Tablas peruanas de composicion de alimentos* (11a ed. digital, marzo
 2025). Lima: Ministerio de Salud, Instituto Nacional de Salud, Centro Nacional
 de Alimentacion, Nutricion y Vida Saludable. ISBN 978-612-310-178-7.
-Available free of charge at <https://www.ins.gob.pe>.
+Available free of charge from the INS portal (<https://www.gob.pe/ins>).
 }
 \usage{
 tpca2023
