@@ -1,8 +1,7 @@
 ## Test environments
 
 * Local Windows 11 x64 (build 26300), R 4.6.0 (2026-04-24 ucrt)
-* win-builder (R-devel and R-release)
-* GitHub Actions CI: `ubuntu-latest` (oldrel-1, release, devel), `macos-latest` (release), and `windows-latest` (release)
+* GitHub Actions CI (`ubuntu-latest`: oldrel-1, release, devel; `macos-latest`: release; `windows-latest`: release)
 
 ## R CMD check results
 
