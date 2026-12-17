@@ -432,7 +432,18 @@ food_cluster <- function(nutrients = c("protein", "fat", "carbohydrate_total",
   smat <- if (scale_method == "log1p_zscore") scale(log1p(pmax(mat, 0))) else scale(mat)
 
   cl_vec <- if (method == "kmeans") {
-    set.seed(as.integer(seed))
+    if (!is.null(seed)) {
+      had_seed <- exists(".Random.seed", envir = globalenv(), inherits = FALSE)
+      old_seed <- if (had_seed) get(".Random.seed", envir = globalenv(), inherits = FALSE) else NULL
+      on.exit({
+        if (had_seed) {
+          assign(".Random.seed", old_seed, envir = globalenv())
+        } else if (exists(".Random.seed", envir = globalenv(), inherits = FALSE)) {
+          rm(".Random.seed", envir = globalenv())
+        }
+      }, add = TRUE)
+      set.seed(as.integer(seed))
+    }
     stats::kmeans(smat, centers = k, nstart = 25L)$cluster
   } else {
     hc <- stats::hclust(stats::dist(smat, method = "euclidean"), method = "ward.D2")

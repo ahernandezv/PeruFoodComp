@@ -247,6 +247,9 @@ recipe_calculate <- function(ingredients,
   res
 }
 
+#' @param x A `"tpca_recipe"` object.
+#' @param ... Additional arguments (currently unused).
+#' @rdname recipe_calculate
 #' @export
 print.tpca_recipe <- function(x, ...) {
   cat(sprintf("<tpca_recipe: %s>\n", x$recipe_name))

@@ -2,6 +2,7 @@
 % Please edit documentation in R/recipe_analysis.R
 \name{recipe_calculate}
 \alias{recipe_calculate}
+\alias{print.tpca_recipe}
 \title{Calculate Nutritional Composition of a Multi-Ingredient Recipe}
 \usage{
 recipe_calculate(
@@ -14,6 +15,8 @@ recipe_calculate(
   recipe_name = "Custom Recipe",
   stratum_strategy = c("error", "mean")
 )
+
+\method{print}{tpca_recipe}(x, ...)
 }
 \arguments{
 \item{ingredients}{Either:
@@ -47,6 +50,10 @@ Defaults to `1.0` (no unverified retention factor assumed).}
 \item{stratum_strategy}{Strategy when a multi-stratum Group S code is used
 without an explicit stratum: `"error"` (default, requires explicit stratum)
 or `"mean"` (averages strata with a warning).}
+
+\item{x}{A `"tpca_recipe"` object.}
+
+\item{...}{Additional arguments (currently unused).}
 }
 \value{
 An S3 object of class `"tpca_recipe"` containing:

@@ -91,7 +91,10 @@ example_recall_data <- function() {
   )
 }
 
-init_lang <- shiny::getShinyOption("perufoodcomp_lang", default = "es")
+init_lang <- tryCatch(
+  getFromNamespace(".get_dashboard_lang", "PeruFoodComp")(),
+  error = function(e) "es"
+)
 
 app_theme <- bslib::bs_theme(
   version = 5,

@@ -1,3 +1,10 @@
+.perufoodcomp_env <- new.env(parent = emptyenv())
+.perufoodcomp_env$dashboard_lang <- "es"
+
+.get_dashboard_lang <- function() {
+  .perufoodcomp_env$dashboard_lang
+}
+
 #' Launch the Interactive PeruFoodComp Explorer Shiny Dashboard
 #'
 #' @description
@@ -52,12 +59,17 @@ run_dashboard <- function(lang = c("es", "en"),
     }
   }
 
-  shiny::shinyOptions(perufoodcomp_lang = lang)
+  old_lang <- .perufoodcomp_env$dashboard_lang
+  .perufoodcomp_env$dashboard_lang <- lang
   app_obj <- suppressWarnings(shiny::shinyAppDir(appDir = app_dir))
 
   if (isTRUE(return_app)) {
     return(app_obj)
   }
+
+  on.exit({
+    .perufoodcomp_env$dashboard_lang <- old_lang
+  }, add = TRUE)
 
   shiny::runApp(
     appDir = app_obj,

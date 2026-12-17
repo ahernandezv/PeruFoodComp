@@ -484,8 +484,10 @@ data_export <- function(data = NULL,
                         format = c("auto", "xlsx", "csv", "rds"),
                         include_metadata = TRUE) {
   format <- match.arg(format)
-  if (!is.character(path) || length(path) != 1L || !nzchar(trimws(path))) {
-    stop("`path` must be a non-empty file path string.", call. = FALSE)
+  if (missing(path) || is.null(path) || !is.character(path) ||
+      length(path) != 1L || is.na(path) || !nzchar(trimws(path))) {
+    stop("`path` must be explicitly provided as a non-empty file path string (e.g., `file.path(tempdir(), \"export.xlsx\")`).",
+         call. = FALSE)
   }
   df <- if (is.null(data)) PeruFoodComp::tpca2023 else data
   if (!is.data.frame(df)) {

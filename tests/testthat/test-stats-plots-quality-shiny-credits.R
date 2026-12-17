@@ -17,7 +17,10 @@ test_that("Exploratory statistics, redundancy checks, PCA, and clustering behave
   expect_s3_class(pca, "tpca_pca")
   expect_equal(round(tail(pca$variance$cumulative_pct, 1L), 1), 100.0)
 
+  set.seed(12345)
+  seed_before <- .Random.seed
   cl <- food_cluster(c("protein", "fat", "carbohydrate_total", "fiber", "iron"), k = 4)
+  expect_identical(.Random.seed, seed_before)
   expect_s3_class(cl, "tpca_cluster")
   expect_equal(nrow(cl$centroids), 4L)
 })
@@ -65,9 +68,11 @@ test_that("Data quality functions, exports with metadata, citations, and Shiny d
   en_chk <- data_check_energy()
   expect_true("L31" %in% en_chk$record_id)
 
-  # Export tests (.xlsx, .csv + sidecar, .rds + attribute)
+  # Export tests (.xlsx, .csv + sidecar, .rds + attribute) strictly inside tempdir() with on.exit cleanup
+  expect_error(data_export(head(tpca2023, 5)), "explicitly provided")
   td <- tempfile("tpca_exp_")
   dir.create(td)
+  on.exit(unlink(td, recursive = TRUE), add = TRUE)
   f_xlsx <- file.path(td, "sub.xlsx")
   f_csv  <- file.path(td, "sub.csv")
   f_rds  <- file.path(td, "sub.rds")
@@ -83,7 +88,6 @@ test_that("Data quality functions, exports with metadata, citations, and Shiny d
   data_export(head(tpca2023, 5), f_rds)
   rds_obj <- readRDS(f_rds)
   expect_false(is.null(attr(rds_obj, "tpca_attribution")))
-  unlink(td, recursive = TRUE)
 
   # Citations & attribution metadata
   cit_txt <- food_citation("both", print = FALSE)
