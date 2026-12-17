@@ -1,0 +1,72 @@
+---
+title: "4. Recipe and Food Preparation Analysis"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{4. Recipe and Food Preparation Analysis}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+## Methodological Principles for Recipe Calculation
+
+`recipe_calculate()` computes nutritional profiles from edible ingredient weights while separating four distinct outputs:
+
+1. **Total recipe composition** (`$total`)
+2. **Per-serving composition** (`$per_serving`)
+3. **Composition per 100 g of final cooked product** (`$per_100g`)
+4. **Ingredient-level absolute and percentage contributions** (`$contributions`)
+
+`PeruFoodComp` **never invents cooking yield or nutrient retention factors**. Researchers may supply measured `final_weight_g` (or `yield_factor`) and literature-validated `retention_factors`. Furthermore, whenever any ingredient has an unreported (`NA`) nutrient in TPCA 2023, `recipe_calculate()` alerts the user and logs coverage in `$missing_summary`.
+
+```{r}
+library(PeruFoodComp)
+
+guiso_quinua <- recipe_calculate(
+  ingredients = c("A 56", "F 29", "U 3", "B 1", "D 7"),
+  grams = c(100, 120, 160, 80, 15),
+  servings = 3,
+  final_weight_g = 620,
+  retention_factors = c(vitamin_c = 0.70, thiamin = 0.85),
+  recipe_name = "Guiso andino de quinua con sangrecita"
+)
+
+guiso_quinua
+```
+
+## Inspecting Per-Serving Values, Ingredient Contributions, and Missingness
+
+```{r}
+# Recalculate for 4 smaller child servings
+recipe_serving(guiso_quinua, servings = 4)[, c("recipe_name", "servings", "weight_g", "energy_kcal", "protein", "iron", "vitamin_c")]
+
+# Percentage contribution of each ingredient to key nutrients
+recipe_contribution(guiso_quinua, nutrients = c("energy_kcal", "protein", "iron", "calcium", "vitamin_a"))
+
+# Audit of missing nutrient determinations across recipe ingredients
+guiso_quinua$missing_summary[guiso_quinua$missing_summary$n_ingredients_missing > 0, ]
+```
+
+## Side-by-Side Comparison of Alternative Recipe Formulations
+
+```{r}
+arroz_pollo_casero <- suppressWarnings(recipe_calculate(
+  ingredients = c("A 3", "F 83", "T 2", "B 1"),
+  grams = c(120, 120, 80, 60),
+  servings = 3,
+  final_weight_g = 580,
+  recipe_name = "Arroz con pollo y arvejas"
+))
+
+recipe_compare(
+  guiso_quinua,
+  arroz_pollo_casero,
+  basis = "per_serving",
+  nutrients = c("energy_kcal", "protein", "fat", "fiber", "iron", "zinc", "calcium")
+)
+```
+
+*Data Source: Tablas Peruanas de Composición de Alimentos 2023 (INS/MINSA/CENAN).*

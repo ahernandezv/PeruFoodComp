@@ -1,0 +1,40 @@
+---
+title: "9. Using PeruFoodComp Explorer"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{9. Using PeruFoodComp Explorer}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+## Launching the Interactive Shiny Dashboard
+
+**PeruFoodComp Explorer** provides an interactive, bilingual (`ES`/`EN`), light/dark-mode web interface powered directly by the analytical functions of `PeruFoodComp` (single unified calculation engine, zero duplicate formulas).
+
+```r
+library(PeruFoodComp)
+
+# Launch in Spanish (default)
+run_dashboard(lang = "es")
+
+# Launch in English
+run_dashboard(lang = "en")
+```
+
+## Architecture of the 11 Dashboard Modules
+
+1. **Overview (`1. Resumen`):** Executive indicators (`1,125` foods, `567` preparations / `1,103` stratified records, `15` groups, `22` components), interactive food-group bar chart, and nutrient missingness overview.
+2. **Food Explorer (`2. Explorador`):** Accent-insensitive search (`food_search()`), direct TPCA code lookup (`food_get()`), food-group and nutrient-range filters (`food_filter()`), custom column selector, Excel/CSV export, and reproducible R code.
+3. **Nutrient Calculator (`3. Calculadora`):** Multi-basis nutrient scaling (`grams`, `100g`, `100kcal`, `1000kcal`), reported vs. Atwater energy table (`food_energy()`), percentage energy distribution (`plot_energy()`), high-resolution figure downloads (`PNG`, `SVG`, `PDF`), and R code generation.
+4. **Food Comparison (`4. Comparación`):** Simultaneous comparison of 2--8 foods via grouped bar charts (`plot_compare()`), standardized Viridis heatmaps (`plot_heatmap()`), polar profiles (`plot_radar()`), and multivariate similarity tables (`food_similar()`).
+5. **Nutrient Ranking (`5. Ranking`):** Top and bottom rankings per `100g`, `100kcal`, or `1000kcal` (`food_rank()`, `plot_rank()`).
+6. **Recipe Builder (`6. Recetas`):** Interactive multi-ingredient recipe formulation (`recipe_calculate()`), explicit warnings when ingredients lack nutrient values (`NA`), per-serving and per-100 g summaries, and `%` ingredient contributions (`recipe_contribution()`).
+7. **Dietary Assessment (`7. Ingesta Dietaria`):** Strictly local upload of `.csv` or `.xlsx` dietary recall/survey datasets (zero telemetry or external transmission), built-in 24-hour recall demonstration dataset, column mapping, interactive manual disambiguation (`food_match()`), quality control (`intake_check()`), person-day and participant summaries (`intake_summary()`), food-group consumption (`intake_groups()`), and top dietary food sources (`intake_sources()`, `plot_sources()`).
+8. **Food Analytics (`8. Analítica`):** Group descriptive statistics (`food_stats()`), distributions (`plot_density()`), correlation heatmaps (`plot_correlation()`), PCA biplots (`plot_pca()`), and multivariate clustering (`food_cluster()`).
+9. **Data Quality (`9. Calidad`):** Group-by-nutrient coverage heatmaps, internal mass-balance and energy checks (`data_validate()`, `data_check_energy()`), and cell-by-cell PDF-vs-Excel audit summaries.
+10. **Data Download (`10. Descargas`):** One-click export of `tpca2023` (`.xlsx`, `.csv`, `.rds`), bilingual variable dictionary, `.bib`/APA citations, and SHA-256 metadata.
+11. **About and Credits (`11. Créditos`):** Complete INS/MINSA/CENAN authorship credits, software license separation, and institutional independence notice.

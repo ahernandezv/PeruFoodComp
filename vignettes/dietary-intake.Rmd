@@ -1,0 +1,82 @@
+---
+title: "5. Dietary Intake Assessment"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{5. Dietary Intake Assessment}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+## Processing 24-Hour Dietary Recalls and Food Records
+
+The dietary assessment workflow in `PeruFoodComp` is designed for 24-hour recalls (`R24h`), weighed food diaries, and quantitative FFQs:
+
+1. **Quality-control screening** via `intake_check()`.
+2. **Transparent TPCA linkage** via `food_match()` (never auto-selecting ambiguous names or strata) + researcher overrides via `manual_map`.
+3. **Coverage evaluation** via `intake_coverage()`.
+4. **Item-level nutrient calculation** via `intake_calculate()`.
+5. **Participant-day, meal, and participant summaries** via `intake_summary()` and `intake_density()`.
+
+```{r}
+library(PeruFoodComp)
+
+recall_24h <- data.frame(
+  participant_id = c("P01", "P01", "P01", "P01", "P01", "P02", "P02", "P02"),
+  day = c(1, 1, 1, 2, 2, 1, 1, 1),
+  meal = c("Desayuno", "Almuerzo", "Cena", "Desayuno", "Almuerzo", "Desayuno", "Almuerzo", "Cena"),
+  food_name = c(
+    "Kiwicha, achita o achis o amaranto",
+    "Pollo, sangre de, sancochada sin sal",
+    "Camote amarillo sin cáscara",
+    "Quinua dulce, blanca (Puno)",
+    "Arveja fresca",
+    "Queso fresco de vaca",
+    "Cebiche de pescado",
+    "Aguaymanto"
+  ),
+  grams = c(60, 90, 180, 70, 120, 50, 240, 85),
+  stringsAsFactors = FALSE
+)
+```
+
+### Step 1: Automated Linkage and Disambiguation
+
+Notice that `"Cebiche de pescado"` exists in both Entradas (`SE 25`) and Segundos (`SS 59`) across socioeconomic strata. `food_match()` flags it as `"ambiguous_name"` instead of guessing:
+
+```{r}
+m1 <- food_match(recall_24h, food_col = "food_name")
+m1[, c("participant_id", "food_name", "matched_record_id", "match_status", "candidate_options")]
+
+# Researcher resolves the ambiguous dish explicitly via manual_map
+m2 <- food_match(
+  recall_24h,
+  food_col = "food_name",
+  manual_map = c("Cebiche de pescado" = "SE25_C")
+)
+intake_coverage(m2)$linkage_coverage
+```
+
+### Step 2: Calculate and Summarize Observed Dietary Intake
+
+```{r}
+intk <- intake_calculate(m2, id_col = "participant_id", day_col = "day",
+                         grams_col = "grams", meal_col = "meal")
+
+# Observed intake per participant-day
+pday <- suppressWarnings(intake_summary(
+  intk,
+  by = "person_day",
+  nutrients = c("energy_kcal", "protein", "fat", "carbohydrate_total", "fiber", "iron", "calcium", "vitamin_c")
+))
+pday
+
+# Nutrient density per 1,000 kcal
+suppressWarnings(intake_density(intk, per_kcal = 1000, by = "person",
+                                nutrients = c("protein", "fiber", "iron", "calcium", "zinc")))
+```
+
+*Data Source: Tablas Peruanas de Composición de Alimentos 2023 (INS/MINSA/CENAN).*

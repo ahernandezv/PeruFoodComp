@@ -1,0 +1,8 @@
+Files: R/*, inst/shiny/*, vignettes/*, tests/*, man/*
+Copyright: 2026 Akram Hernández-Vásquez
+License: MIT
+
+Files: data/*.rda
+Copyright: 2023, 2025 Instituto Nacional de Salud (INS) & Ministerio de Salud del Perú (MINSA)
+Authors: María Mercedes Reyes García; Víctor Iván Gómez Sánchez Prieto; Cecilia Mirtha Espinoza Barrientos (Centro Nacional de Alimentación, Nutrición y Vida Saludable - CENAN)
+Terms: Free electronic distribution via www.ins.gob.pe; total or partial reproduction is expressly authorized provided the source is cited ("Se autoriza su reproducción total o parcial, siempre y cuando se cite la fuente", ISBN 978-612-310-178-7, p. 2). Structured and standardized for R by Akram Hernández-Vásquez without altering official values.

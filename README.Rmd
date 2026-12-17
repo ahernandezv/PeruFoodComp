@@ -1,0 +1,136 @@
+---
+output: github_document
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  out.width = "100%",
+  fig.width = 7.5,
+  fig.height = 4.3,
+  dpi = 150
+)
+```
+
+# PeruFoodComp <img src="man/figures/logo.png" align="right" height="138" alt="PeruFoodComp hex logo" />
+
+**Peruvian Food Composition Data and Analysis Tools**
+
+`PeruFoodComp` provides standardized, cell-by-cell audited food composition data from the **2023 Peruvian Food Composition Tables** (*Tablas Peruanas de Composición de Alimentos*, 11th digital edition, March 2025; ISBN `978-612-310-178-7`), along with tools for accent-insensitive food searching, multi-basis nutrient and energy calculation, multivariate food comparison, recipe formulation, 24-hour recall and epidemiological dietary intake estimation, publication-ready `ggplot2` visualizations, data quality auditing, and interactive bilingual (`ES`/`EN`) exploration via the **PeruFoodComp Explorer** Shiny dashboard.
+
+---
+
+## Primary Data Attribution and Institutional Independence
+
+- **Primary Data Source:** Reyes García, M. M., Gómez Sánchez Prieto, V. I., & Espinoza Barrientos, C. M. (2023). *Tablas peruanas de composición de alimentos* (11.ª ed. digital, marzo 2025). Lima: Ministerio de Salud del Perú (MINSA), Instituto Nacional de Salud (INS), Centro Nacional de Alimentación, Nutrición y Vida Saludable (CENAN). 187 p. ISBN `978-612-310-178-7`. Depósito Legal BNP `N.° 2025-02396`. Available free of charge at <https://www.ins.gob.pe> (*"Se autoriza su reproducción total o parcial, siempre y cuando se cite la fuente"*).
+- **Software Implementation:** Developed and maintained by **Akram Hernández-Vásquez** (MIT License applies strictly to the R software code, algorithms, documentation, and dashboard; it is not assigned to the primary INS/MINSA dataset).
+- **Institutional Independence Notice:** `PeruFoodComp` is an independent scientific software implementation. It does **not** constitute a new official food composition table and does **not** imply institutional endorsement by INS or MINSA.
+
+---
+
+## Validated Database Scope (`tpca2023`)
+
+Every single one of the **49,016 nutrient cells** (`2,228` records × `22` nutritional components) was reconciled against an independent coordinate extraction of the official 187-page PDF (`0` cell mismatches):
+
+- **1,125 individual foods** across **14 food groups** (Groups `A`--`U`, per 100 g edible portion).
+- **567 unique prepared dishes** expanding to **1,103 records** in **Group `S`** (*Alimentos preparados*: Entradas `SE`, Segundos `SS`, Refrescos `SR`, Bebidas para desayuno `SB`, Postres `SP`, stratified by ENCONUT socioeconomic strata `A`--`E` and 53 laboratory-analyzed preparations).
+- **22 nutritional components** mapped to FAO/INFOODS identifiers (`energy_kcal`, `energy_kj`, `water`, `protein`, `fat`, `carbohydrate_total`, `carbohydrate_available`, `fiber`, `ash`, `calcium`, `phosphorus`, `zinc`, `iron`, `sodium`, `potassium`, `carotene_equivalents`, `vitamin_a`, `thiamin`, `riboflavin`, `niacin`, `vitamin_c`, `folate`).
+- Strict preservation of official symbols: `0` = absent or trace below detection limit; `NA` (`•` in PDF) = unreported value (never replaced with zero).
+
+---
+
+## Installation
+
+```r
+# Install from local source tarball:
+install.packages("PeruFoodComp_0.1.0.tar.gz", repos = NULL, type = "source")
+```
+
+---
+
+## Executed Examples (Using Validated Official Data)
+
+```{r}
+library(PeruFoodComp)
+
+# 1. Accent-insensitive search across Peruvian foods
+food_search("kiwicha", groups = "A", limit = 4)[, c("food_code", "food_name_clean", "energy_kcal", "protein", "iron", "calcium")]
+
+# 2. Multi-basis nutrient calculation (75 g edible portion of cooked chicken blood, F 29)
+food_calculate("F 29", grams = 75, nutrients = c("energy_kcal", "protein", "iron", "zinc"))
+
+# 3. Contrast published table energy vs. Atwater conversion-factor estimates
+food_energy(c("A 1", "A 56", "F 83", "U 3"), grams = 100)
+```
+
+### Side-by-Side Comparison and Scientific Visualization
+
+```{r readme-rank-iron}
+food_compare(
+  foods = c("A 1", "A 56", "F 29", "T 2", "U 3"),
+  nutrients = c("energy_kcal", "protein", "fiber", "calcium", "iron", "zinc")
+)
+
+plot_rank("iron", n = 10, type = "food")
+```
+
+### Recipe Formulation (`recipe_calculate()`)
+
+```{r}
+rec <- suppressWarnings(recipe_calculate(
+  ingredients = c("A 56", "F 29", "U 3", "B 1"),
+  grams = c(80, 100, 150, 60),
+  servings = 2,
+  final_weight_g = 450,
+  recipe_name = "Guiso andino de quinua y sangrecita"
+))
+rec$summary[, c("basis", "weight_g", "energy_kcal", "protein", "fiber", "iron", "calcium")]
+```
+
+### Nutritional Epidemiology & 24-Hour Dietary Recall Assessment
+
+```{r}
+recall_df <- data.frame(
+  participant_id = c("ID01", "ID01", "ID01", "ID02", "ID02"),
+  day = c(1, 1, 2, 1, 1),
+  meal = c("Desayuno", "Almuerzo", "Desayuno", "Desayuno", "Almuerzo"),
+  food_code = c("A 1", "F 29", "A 56", "U 3", "T 2"),
+  grams = c(60, 85, 70, 180, 130)
+)
+
+intk <- intake_calculate(recall_df, meal_col = "meal")
+suppressWarnings(intake_summary(intk, by = "person_day")[, c("participant_id", "day", "total_grams", "energy_kcal", "protein", "iron", "zinc")])
+intake_sources(intk, nutrient = "iron")[, c("rank", "record_id", "food_name_clean", "total_amount", "pct_contribution", "cumulative_pct")]
+```
+
+---
+
+## Interactive Dashboard: PeruFoodComp Explorer
+
+```r
+library(PeruFoodComp)
+run_dashboard()
+```
+
+---
+
+## Guía Rápida en Español
+
+- `food_search("aji charapita")` / `food_get("A 1")`: Búsqueda tolerante a tildes y consulta por código oficial TPCA.
+- `food_calculate("A 56", grams = 80)`: Cálculo por gramaje consumido, porción, `100g`, `100kcal` o `1000kcal`.
+- `recipe_calculate(...)`: Composición total, por porción, por 100 g finales y contribución porcentual de ingredientes.
+- `food_match(...)` + `intake_calculate(...)` + `intake_summary(...)`: Vinculación transparente y estimación de ingesta observada para encuestas y recordatorios de 24 horas.
+- `run_dashboard(lang = "es")`: Inicia el explorador interactivo bilingüe **PeruFoodComp Explorer**.
+- Consulte la viñeta completa en español: `vignette("guia-rapida-es", package = "PeruFoodComp")`.
+
+---
+
+## Citation
+
+```{r}
+citation("PeruFoodComp")
+```

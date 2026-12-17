@@ -1,0 +1,60 @@
+---
+title: "8. Data Quality and Reproducibility"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{8. Data Quality and Reproducibility}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6.5, fig.height = 4.2, dpi = 96)
+```
+
+## Transparent Data Auditing Without Silent Modification
+
+A core scientific principle of `PeruFoodComp` is **verbatim fidelity to the primary official source**:
+
+- All 2,228 records and 22 nutritional components (`49,016` cells) were cross-validated cell-by-cell against an independent bounding-box coordinate extraction of the official 187-page PDF (*Tablas Peruanas de Composición de Alimentos 2023*, ISBN `978-612-310-178-7`), confirming **0 semantic mismatches** once Excel IEEE-754 binary serialization artifacts (`1,167` cells) were rounded to the exact decimal precision of Table 6 (PDF p. 10).
+- Missing values (`•` in PDF -> `NA`) are strictly distinguished from zero/trace values (`0`, `0.0`, `0.00` -> `0`).
+- Internal mathematical anomalies present in the primary INS/CENAN publication itself are preserved unchanged and surfaced reproducibly through `data_validate()` and `data_check_energy()`.
+
+```{r}
+library(PeruFoodComp)
+
+# SHA-256 cryptographic hashes of the original files
+food_metadata("source_checksums_sha256")
+```
+
+## Completeness and Missingness Across Nutrients and Food Groups
+
+```{r}
+head(data_missing(type = "all"), 12)
+data_coverage(by = "record_type")
+plot_missing(by_group = TRUE, type = "all")
+```
+
+## Internal Consistency and Energy Conversion Auditing
+
+```{r}
+val <- data_validate()
+val$summary
+
+# Sample of energy kcal vs kJ discrepancies present verbatim in the official 2023 publication
+en_flags <- data_check_energy()
+head(en_flags[en_flags$flag_kj, c("food_code", "food_name_clean", "pdf_page", "energy_kcal", "energy_kj", "expected_kj", "kj_diff")], 8)
+
+# Shared official Spanish names across distinct TPCA codes
+data_duplicates()$shared_names_distinct_codes
+```
+
+## Reproducible Export with Embedded Source Attribution
+
+`data_export()` writes `.xlsx`, `.csv`, and `.rds` files while embedding complete bibliographic attribution to INS/MINSA/CENAN and the bilingual variable dictionary:
+
+```{r}
+tmp_file <- tempfile(fileext = ".xlsx")
+data_export(head(tpca2023, 15), path = tmp_file)
+file.exists(tmp_file)
+unlink(tmp_file)
+```

@@ -1,0 +1,105 @@
+test_that("Primary dataset and derived catalogs maintain exact structural integrity", {
+  expect_equal(nrow(tpca2023), 2228L)
+  expect_equal(ncol(tpca2023), 36L)
+  expect_equal(length(unique(tpca2023$record_id)), 2228L)
+  expect_equal(length(unique(tpca2023$food_code)), 1692L)
+
+  expect_equal(nrow(tpca_foods), 1125L)
+  expect_equal(sum(tpca2023$record_type == "food"), 1125L)
+
+  expect_equal(nrow(tpca_preparations), 567L)
+  expect_equal(sum(tpca2023$record_type == "preparation"), 1103L)
+  expect_equal(length(unique(tpca2023$food_code[tpca2023$record_type == "preparation"])), 567L)
+
+  expect_equal(nrow(tpca_groups), 15L)
+  expect_true(all(tpca_groups$matches_official_table1))
+  expect_equal(sum(tpca_groups$n_unique_codes), 1692L)
+  expect_equal(sum(tpca_groups$n_records), 2228L)
+
+  expect_equal(nrow(tpca_components), 22L)
+  expect_equal(nrow(tpca_atwater), 27L)
+  expect_equal(nrow(tpca_conversion), 21L)
+})
+
+test_that("Manual cross-validation against printed 2023 INS/CENAN PDF holds exact values", {
+  # Page 16: A 1 Kiwicha, achita o achis o amaranto
+  a1 <- food_get("A 1")
+  expect_equal(nrow(a1), 1L)
+  expect_equal(a1$energy_kcal, 351)
+  expect_equal(a1$energy_kj, 1469)
+  expect_equal(a1$water, 9.2)
+  expect_equal(a1$protein, 12.8)
+  expect_equal(a1$fat, 6.6)
+  expect_equal(a1$carbohydrate_total, 69.1)
+  expect_equal(a1$carbohydrate_available, 59.8)
+  expect_equal(a1$fiber, 9.3)
+  expect_equal(a1$ash, 2.3)
+  expect_equal(a1$calcium, 236)
+  expect_equal(a1$phosphorus, 453)
+  expect_equal(a1$zinc, 2.68)
+  expect_equal(a1$iron, 7.32)
+  expect_true(is.na(a1$sodium))
+  expect_true(is.na(a1$potassium))
+  expect_equal(a1$carotene_equivalents, 57)
+  expect_equal(a1$vitamin_a, 10)
+  expect_equal(a1$thiamin, 0.09)
+  expect_equal(a1$riboflavin, 0.18)
+  expect_equal(a1$niacin, 1.58)
+  expect_equal(a1$vitamin_c, 1.30)
+  expect_true(is.na(a1$folate))
+  expect_equal(a1$pdf_page, 16L)
+
+  # Page 20: A 56 Quinua dulce, blanca (Puno)
+  a56 <- food_get("A56")
+  expect_equal(a56$energy_kcal, 349)
+  expect_equal(a56$energy_kj, 1459)
+  expect_equal(a56$protein, 11.6)
+  expect_equal(a56$iron, 5.30)
+  expect_equal(a56$potassium, 776)
+  expect_equal(a56$vitamin_c, 1.10)
+  expect_equal(a56$pdf_page, 20L)
+
+  # Page 104: U 86 Papa, tocosh fresco
+  u86 <- food_get("U 86")
+  expect_equal(u86$energy_kcal, 172)
+  expect_equal(u86$energy_kj, 723)
+  expect_equal(u86$iron, 17.50)
+  expect_equal(u86$vitamin_c, 0)
+  expect_true(is.na(u86$folate))
+  expect_equal(u86$pdf_page, 104L)
+
+  # Page 173: SS 328 Estrato E Ternera a la chiclayana con arroz
+  ss328 <- food_get("SS 328", stratum = "E")
+  expect_equal(ss328$energy_kcal, 96)
+  expect_equal(ss328$energy_kj, 402)
+  expect_equal(ss328$protein, 3.9)
+  expect_equal(ss328$iron, 0.57)
+  expect_equal(ss328$sodium, 53)
+  expect_equal(ss328$vitamin_c, 2.94)
+  expect_true(is.na(ss328$carotene_equivalents))
+  expect_equal(ss328$pdf_page, 173L)
+
+  # Page 185: SP 17 Estrato B Tiramisu
+  sp17 <- food_get("SP17_B")
+  expect_equal(sp17$energy_kcal, 297)
+  expect_equal(sp17$energy_kj, 1242)
+  expect_equal(sp17$fat, 23.6)
+  expect_equal(sp17$calcium, 199)
+  expect_equal(sp17$vitamin_a, 298)
+  expect_equal(sp17$pdf_page, 185L)
+})
+
+test_that("Zero values and missing (NA) values are strictly differentiated", {
+  # D 3 pure oil has true zeros (0) for water, protein, carb, fiber and NA for folate
+  d3 <- food_get("D 3")
+  expect_identical(d3$water, 0)
+  expect_identical(d3$protein, 0)
+  expect_identical(d3$fat, 100)
+  expect_identical(d3$fiber, 0)
+
+  # D 1 pure oil has 0 for carbohydrate_total and NA ('bullet' in PDF) for carbohydrate_available & fiber
+  d1 <- food_get("D 1")
+  expect_identical(d1$carbohydrate_total, 0)
+  expect_true(is.na(d1$carbohydrate_available))
+  expect_true(is.na(d1$fiber))
+})

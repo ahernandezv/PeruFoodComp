@@ -1,0 +1,123 @@
+---
+title: "Comprehensive Source Data Audit: Tablas Peruanas de Composición de Alimentos 2023"
+subtitle: "PeruFoodComp R Package — Cross-Validation Between Excel Source and Official INS/CENAN PDF Publication"
+author: "Akram Hernández-Vásquez (Software & Audit Implementation)"
+date: "`r format(Sys.Date(), '%Y-%m-%d')`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    theme: flatly
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+library(dplyr)
+library(knitr)
+
+load("../data/tpca2023.rda")
+load("../data/tpca_foods.rda")
+load("../data/tpca_preparations.rda")
+load("../data/tpca_groups.rda")
+load("../data/tpca_components.rda")
+load("../data/tpca_metadata.rda")
+
+disc <- read.csv("data_discrepancies.csv", fileEncoding = "UTF-8", stringsAsFactors = FALSE)
+proc_log <- read.csv("data_processing_log.csv", fileEncoding = "UTF-8", stringsAsFactors = FALSE)
+```
+
+## Source Attribution and Scope
+
+> **Primary Data Authorship:** María Mercedes Reyes García; Víctor Iván Gómez Sánchez Prieto; Cecilia Mirtha Espinoza Barrientos. *Tablas peruanas de composición de alimentos* (11.ª edición digital, versión digital 2023; reproducida en marzo de 2025). Lima: Ministerio de Salud (MINSA), Instituto Nacional de Salud (INS), Centro Nacional de Alimentación, Nutrición y Vida Saludable (CENAN). 187 p. ISBN `978-612-310-178-7`. Depósito Legal BNP `N.° 2025-02396`.
+>
+> **Independence Notice:** `PeruFoodComp` is an independent scientific software implementation and does not imply institutional endorsement by INS or MINSA.
+
+## Cryptographic Integrity of Original Files (SHA-256)
+
+Both original files in `archivos_fuente/` were preserved unmodified and verified against intact backups in `data-raw/original/`:
+
+| File | SHA-256 Checksum | Role |
+|---|---|---|
+| `Tablas_Peruanas_Composicion_Alimentos_A_S.xlsx` | `` `r tpca_metadata$source_checksums_sha256$excel_sha256` `` | Structured workbook (18 sheets) |
+| `tpca-2025-2.pdf` | `` `r tpca_metadata$source_checksums_sha256$pdf_sha256` `` | Official INS/CENAN 187-page PDF |
+
+## Record Count Verification vs. Official PDF (Table 1, Page 5)
+
+An independent bounding-box coordinate parser (`pdftools::pdf_data()`) extracted all data rows across pages **16–104** (Groups A–U) and **106–185** (Group S) of `tpca-2025-2.pdf` and reconciled them against all 17 data sheets of the Excel workbook:
+
+- **Individual foods (Groups A–U):** `r nrow(tpca_foods)` unique foods (`r nrow(tpca_foods)` rows) — **100% match** with the 1,125 foods reported on pages 4–5 of the PDF.
+- **Prepared foods and dishes (Group S):** `r nrow(tpca_preparations)` unique preparation codes expanding across `r sum(tpca2023$record_type == "preparation")` rows (stratified across ENCONUT socioeconomic strata `A`–`E` plus 53 laboratory-analyzed items marked `*`) — **100% match** with the 567 preparations reported on pages 4–5 of the PDF.
+- **Total validated records in `tpca2023`:** `r nrow(tpca2023)` rows across `r length(unique(tpca2023$food_code))` unique official TPCA codes and `r nrow(tpca_components)` nutritional components (`49,016` nutrient cells).
+- **Cell-by-cell discrepancies between Table-6-rounded Excel and printed PDF:** **0 mismatches** across all `49,016` nutrient cells, `0` page mismatches, and `0` internal worksheet mismatches.
+
+```{r group-table}
+kable(
+  tpca_groups %>%
+    select(
+      Code = food_group_code,
+      `Official Group (ES)` = food_group,
+      `Group (EN)` = food_group_en,
+      `PDF Table 1 Count` = official_count_pdf,
+      `Validated Unique Codes` = n_unique_codes,
+      `Total Rows` = n_records,
+      `PDF Pages` = pdf_page_start
+    ),
+  caption = "Reconciliation of food and preparation counts by group against Table 1 (PDF p. 5)."
+)
+```
+
+## Nutritional Components, Units, Precision, and Completeness
+
+Validation against **Tabla 3 (p. 7)** and **Tabla 6 (p. 10)** of the official PDF confirmed **22 nutritional components** (including `sodium` `<NA>` and `potassium` `<K>`, repositioned after `iron` `<FE>` in the 2023 edition). Note that Group S (pages 106–185) omits the `<CARTBQ>` (`carotene_equivalents`) column in the published PDF and adds `ESTRATO`.
+
+- **Zero (`0`, `0.0`, `0.00`):** Nutrient is absent or present in trace amounts below the analytical limit of detection (PDF p. 12).
+- **Missing (`NA`, printed as `•` in PDF):** Nutrient was not determined or not reported; **never** replaced with zero.
+
+```{r comp-table}
+kable(
+  tpca_components %>%
+    select(
+      Variable = variable_name,
+      `Spanish Name` = spanish_name,
+      `INFOODS` = infoods_published,
+      Unit = unit_display,
+      Decimals = decimal_places,
+      `Foods Reported (%)` = pct_reported_foods,
+      `Preps Reported (%)` = pct_reported_preparations,
+      `Total Coverage (%)` = pct_reported_total
+    ),
+  caption = "Validated nutritional components, FAO/INFOODS identifiers, decimal precision, and completeness."
+)
+```
+
+## Summary of Audited Discrepancies and Official Source Anomalies
+
+Per scientific data governance rules, **no official published values were silently altered**. Only Excel IEEE-754 binary serialization strings (e.g., `9.199999999999999` for printed `9.2`) were rounded to the exact decimal precision specified in Table 6 (verified 100% identical to the printed PDF). All internal mathematical anomalies present in the primary publication itself are retained verbatim in `tpca2023` and documented in `data_discrepancies.csv`:
+
+```{r disc-summary}
+kable(
+  disc %>%
+    count(discrepancy_type, action_taken, name = "n_flagged") %>%
+    arrange(desc(n_flagged)),
+  col.names = c("Discrepancy Category", "Action Taken", "Count"),
+  caption = "Classification of all audited records in data_discrepancies.csv."
+)
+```
+
+### Notable Primary-Source Anomalies Preserved Verbatim
+
+1. **Energy conversion discrepancies (`energy_kj` vs. `round(energy_kcal * 4.184)`, `n = 55`):** Most notably `L 31` (*Azafrán de raíz, cúrcuma o palillo en polvo*, PDF p. 87: `324 kcal` vs. `2438 kJ`, expected `1356 kJ`) and `F 47` (*Chicharrón de cerdo, cocido*, PDF p. 69: `602 kcal` vs. `2720 kJ`, expected `2519 kJ`).
+2. **Available carbohydrates exceeding total carbohydrates (`n = 2`):** `SE 32` Stratum A (*Chilcano de pescado*, p. 111: total `0.5 g`, available `0.6 g`) and `SP 1` Stratum A (*Arroz con leche*, p. 182: total `33.9 g`, available `34.0 g`).
+3. **Carbohydrate mass-balance differences (`|avail - (total - fiber)| > 0.2 g`, `n = 279`):** Concentrated in Group S ENCONUT survey preparations where ingredient nutrient contributions were aggregated across survey recipes.
+4. **Proximate sum outside `[95, 105]` g/100 g (`n = 807`):** Includes `797` Group S survey preparations (e.g., cooked water adjustments or `SP 10` *Gelatina* `112.5–119.0 g`), `7` margarines in Group D (`92.3–94.5 g`), `E 69` (`94.4 g`), `L 26` (`94.1 g`), and `L 29` (*Vainilla, extracto*, `65.8 g`, due to ethanol).
+5. **Identical food names across distinct official codes (`n = 4` records / 2 pairs):** `"Cebiche de pescado"` (`SE 25` Entradas vs. `SS 59` Segundos) and `"Chicha de jora"` (`H 4` Bebidas vs. `SR 18` Refrescos).
+
+## Reproducible Processing Log
+
+```{r proc-table}
+kable(
+  proc_log %>% select(Step = step_id, Script = script, Operation = operation, `In` = records_in, `Out` = records_out, Status = status),
+  caption = "Execution log recorded in data_processing_log.csv."
+)
+```

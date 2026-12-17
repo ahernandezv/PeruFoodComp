@@ -1,0 +1,67 @@
+---
+title: "3. Nutrient Composition Analysis"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{3. Nutrient Composition Analysis}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+## Multi-Basis Nutrient Calculations
+
+`PeruFoodComp` supports five analytical bases: `100g`, consumed edible `grams`, user-defined `portion`, `100kcal`, and `1000kcal`. Missing values (`NA`, printed as `•` in the official PDF) are strictly preserved and never converted to zero.
+
+```{r}
+library(PeruFoodComp)
+
+# 1. Consumed edible grams (e.g., 45 g of kiwicha, A 1)
+food_calculate("A 1", grams = 45, basis = "grams",
+               nutrients = c("energy_kcal", "protein", "fiber", "calcium", "iron", "sodium"))
+
+# 2. Custom portion size (e.g., 180 g serving of yellow sweet potato, U 3)
+food_calculate("U 3", basis = "portion", portion_g = 180,
+               nutrients = c("energy_kcal", "carbohydrate_total", "fiber", "vitamin_a", "vitamin_c"))
+```
+
+## Differentiating Reported Table Energy vs. Conversion-Factor Estimates
+
+TPCA 2023 calculates energy using food-specific FAO/Atwater factors (`tpca_atwater`, Table 4, p. 8), applying available carbohydrates when dietary fiber is determined and total carbohydrates otherwise (PDF p. 7). `food_energy()` contrasts the official published energy against general and food-specific Atwater estimates:
+
+```{r}
+food_energy(c("A 1", "A 3", "F 83", "T 2"), grams = 100)
+
+# Applying exact Table 4 specific Atwater factors for white polished rice (A 3)
+tpca_atwater[tpca_atwater$food_item_es == "Arroz, blanco o pulido",
+             c("food_item_es", "protein_kcal_g", "fat_kcal_g", "carbohydrate_kcal_g")]
+
+food_energy("A 3", specific_factors = c(protein = 3.82, fat = 8.37, carbohydrate = 4.16))
+```
+
+## Macronutrient Energy Distribution and Isoenergetic Density
+
+```{r}
+food_energy_distribution(c("A 1", "E 32", "G 14", "T 2", "U 3"))
+
+food_density(c("B 1", "F 29", "A 56"), per_kcal = 100,
+             nutrients = c("protein", "iron", "calcium", "vitamin_c"))
+```
+
+## Ranking, Ratios, and Multivariate Nutritional Similarity
+
+```{r}
+# Top 6 vitamin C sources among Peruvian fruits (Group C)
+food_top("vitamin_c", n = 6, groups = "C")[, c("rank", "food_code", "food_name_clean", "value", "unit")]
+
+# Potassium-to-sodium ratio in tubers (Group U)
+food_ratio("potassium", "sodium", groups = "U", top_n = 5)
+
+# Standardized Euclidean similarity to Quinua blanca de Puno (A 56)
+# Note: Mathematical profile proximity does NOT imply clinical or dietetic equivalence.
+food_similar("A 56", n = 5)[, c("rank", "food_code", "food_name_clean", "distance", "similarity_index", "protein", "iron")]
+```
+
+*Data Source: Tablas Peruanas de Composición de Alimentos 2023 (INS/MINSA/CENAN).*

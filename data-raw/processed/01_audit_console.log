@@ -1,0 +1,412 @@
+Avisos:
+1: package 'openxlsx' was built under R version 4.6.1 
+2: package 'pdftools' was built under R version 4.6.1 
+3: package 'tidyr' was built under R version 4.6.1 
+4: package 'stringr' was built under R version 4.6.1 
+SHA-256 verified:
+  Excel: 08e89fa0fb01a22eed4e1c6cdcb96de9533b570ce4f25df2bde494398cd9ed73 
+  PDF  : f6b32f1834b9640b533cb06cdca40b4946f331ebbd69b3bd11a59af5e4848485 
+Consolidado (A-S) data rows: 2228 | Unique codes: 1692
+Internal Excel sheet mismatches: Alimentos(A-U)=0, S-Preparados=0, 14 Group Sheets=0
+Independent PDF coordinate extraction rows: 2228 (Excel rows: 2228)
+PDF page number mismatches: 0 
+Cell-by-cell PDF vs Excel nutrient mismatches (across all 2228 x 22 = 49016 cells): 0
+Stratum mismatches in Group S: 0 
+IEEE-754 float artifact cells in Excel: 1167 
+Energy kcal vs kJ discrepancies (|diff| > 2 kJ): 55 
+   food_code stratum
+1       A 93    <NA>
+2       A 94    <NA>
+3       A 95    <NA>
+4       A 96    <NA>
+5      A 162    <NA>
+6      A 163    <NA>
+7      A 164    <NA>
+8      A 167    <NA>
+9      A 178    <NA>
+10     A 182    <NA>
+11      B 90    <NA>
+12      B 92    <NA>
+13      B 93    <NA>
+14     C 109    <NA>
+15     C 161    <NA>
+16      D 18    <NA>
+17      D 23    <NA>
+18      D 40    <NA>
+19      D 42    <NA>
+20      D 43    <NA>
+21      D 45    <NA>
+22       F 3    <NA>
+23      F 14    <NA>
+24      F 32    <NA>
+25      F 34    <NA>
+26      F 37    <NA>
+27      F 47    <NA>
+28      F 48    <NA>
+29      F 51    <NA>
+30      F 52    <NA>
+31      F 53    <NA>
+32      F 54    <NA>
+33      F 55    <NA>
+34      F 56    <NA>
+35      F 57    <NA>
+36      F 58    <NA>
+37      F 59    <NA>
+38      F 60    <NA>
+39      F 61    <NA>
+40      F 80    <NA>
+41     F 102    <NA>
+42     F 103    <NA>
+43      G 30    <NA>
+44      G 32    <NA>
+45      H 22    <NA>
+46      J 10    <NA>
+47       K 1    <NA>
+48      L 31    <NA>
+49      L 40    <NA>
+50      T 86    <NA>
+51      U 84    <NA>
+52      U 86    <NA>
+53    SS 151       C
+54    SS 206       D
+55     SR 16       A
+                                                          food_name energy_kcal
+1                                             Hiwicto marfil oscuro         368
+2                                                     Hiwicto negro         365
+3                                                Kara ceniza o kala         367
+4                                                 Kara color pajizo         366
+5                                         Avena cañihua, hojuela de         347
+6                              Avena con chía, hojuela precocida de         381
+7  Avena con kiwicha, canela y clavo en polvo, hojuela precocida de         342
+8                            Avena con quinua, hojuela precocida de         369
+9                                        Kiwicha tostada, harina de         364
+10                                Maíz pop corn, para cancha, crudo         308
+11                            Ají charapita, con pepas y sin tronco          30
+12                                     Ají colorado seco, sin pepas         179
+13                                                  Ají uña de pava          57
+14                                                 Guindón sin pepa         201
+15                                                       Palta Hass         204
+16                                                  Manteca vegetal         880
+17                                         Cashú o castaña de cashú         574
+18                                       Ajonjolí negro, semilla de         501
+19               Aceite vegetal de girasol con adición de EPA y DHA         883
+20                             Aceite vegetal de girasol con canola         883
+21                                    Aceite vegetal de sacha Inchi         883
+22                                              Carnero, corazón de         115
+23                                                 Cerdo, hígado de         128
+24                                        Tortuga charapa, carne de          79
+25                                        Res, cabeza sancochada de         111
+26                                               Res, criadillas de          60
+27                                      Chicharrón de cerdo, cocido         602
+28                                             Chicharrón de prensa         438
+29                                                         Jamonada         344
+30                                                        Mortadela         256
+31                                                             Paté         500
+32                                                 Queso de chancho         242
+33                                                          Relleno         119
+34                                           Salchicha blanca chica         449
+35                                          Salchicha blanca grande         363
+36                                                          Hot Dog         364
+37                                            Salchicha de "Huacho"         461
+38                                                           Tocino         493
+39                                           Alpaca, carne pulpa de         109
+40                            Pollo, molleja de, sancochada sin sal         144
+41                                            Venado, carne seca de         160
+42                                           Ziqui - zapa (hormiga)         487
+43                                                       Queso edam         330
+44                                                  Queso Mozarella         301
+45                            Cebada, agua de , natural, sin azúcar           3
+46                       Huevo de gallina, clara sancochada en agua          59
+47                                      Azúcar granulada o refinada         384
+48                      Azafrán de raíz, cúrcuma o palillo en polvo         324
+49                  Churro relleno con majarblanco, frito en aceite         378
+50                                     Arverja verde, partida, seca         290
+51      Papa, chuño de, envasado (almidón de papa o fécula de papa)         326
+52                                              Papa, tocosh fresco         172
+53                     Locro de zapallo con filete de pollo y arroz         144
+54                             Pollo a la olla con menestra y arroz         155
+55                                                 Refresco de piña          19
+   energy_kj expected_kj kj_diff pdf_page
+1       1481        1540     -59       22
+2       1469        1527     -58       22
+3       1481        1536     -55       22
+4       1469        1531     -62       22
+5       1449        1452      -3       27
+6       1591        1594      -3       27
+7       1428        1431      -3       27
+8       1541        1544      -3       27
+9       1519        1523      -4       28
+10      1286        1289      -3       29
+11       123         126      -3       37
+12       746         749      -3       37
+13       241         238       3       37
+14       844         841       3       48
+15       851         854      -3       52
+16      3699        3682      17       55
+17      2399        2402      -3       55
+18      2093        2096      -3       56
+19      3698        3694       4       56
+20      3697        3694       3       57
+21      3697        3694       3       57
+22       456         481     -25       66
+23       506         536     -30       66
+24       326         331      -5       68
+25       460         464      -4       68
+26       243         251      -8       68
+27      2720        2519     201       69
+28      1824        1833      -9       69
+29      1393        1439     -46       69
+30      1075        1071       4       69
+31      2075        2092     -17       69
+32      1021        1013       8       69
+33       448         498     -50       69
+34      1845        1879     -34       69
+35      1460        1519     -59       70
+36      1531        1523       8       70
+37      1895        1929     -34       70
+38      2050        2063     -13       70
+39       448         456      -8       70
+40       605         602       3       71
+41       632         669     -37       73
+42      2033        2038      -5       73
+43      1384        1381       3       78
+44      1262        1259       3       78
+45        10          13      -3       80
+46       244         247      -3       82
+47      1619        1607      12       84
+48      2438        1356    1082       87
+49      1579        1582      -3       87
+50      1210        1213      -3       97
+51      1367        1364       3      103
+52       723         720       3      104
+53       605         602       3      149
+54       646         649      -3      156
+55        82          79       3      180
+Records where carbohydrate_available > carbohydrate_total: 2 
+  food_code stratum           food_name carbohydrate_total
+1     SE 32       A Chilcano de pescado                0.5
+2      SP 1       A     Arroz con leche               33.9
+  carbohydrate_available fiber pdf_page
+1                    0.6   0.2      111
+2                   34.0   0.0      182
+Records where |carbohydrate_available - (carbohydrate_total - fiber)| > 0.2 g: 279 
+   food_code stratum                   food_name carbohydrate_total
+1       SE 1       A           Aguadito de pollo                5.8
+2       SE 1       E           Aguadito de pollo                6.7
+3       SE 5       C                 Atún vegano               21.2
+4       SE 7       E              Caldo de carne                3.8
+5       SE 8       D            Caldo de cordero                6.2
+6       SE 8       E            Caldo de cordero                7.7
+7      SE 12       D              Caldo de pollo                8.5
+8      SE 14       C        Carpaccio de pescado                3.3
+9      SE 16       C              Causa de palta                9.6
+10     SE 17       D            Causa de pescado               16.3
+11     SE 18       A              Causa de pollo               15.5
+12     SE 21       E               Causa rellena               12.9
+13     SE 23       C            Cazuela de pollo                6.5
+14     SE 25       A          Cebiche de pescado               13.0
+15     SE 25       D          Cebiche de pescado               11.8
+16     SE 27       C Cebiche de pescado con pota               14.1
+17     SE 29       C               Cebiche mixto               13.7
+18     SE 31       C                      Chaque                9.5
+19     SE 34       D         Chicharrón de pollo               20.2
+20     SE 35       C          Chicharron de pota               23.8
+21     SE 40       E           Chupe de cangrejo               10.3
+22     SE 42       C              Chupe de choro                6.9
+23     SE 42       E              Chupe de choro                6.7
+24     SE 52       C           Crema de pimiento               13.9
+25     SE 53       A             Crema de rocoto               15.9
+   carbohydrate_available fiber expected_avail carb_diff pdf_page
+1                     4.8   0.4            5.4      -0.6      106
+2                     6.0   0.3            6.4      -0.4      106
+3                    13.8   1.8           19.4      -5.6      106
+4                     2.3   0.2            3.6      -1.3      107
+5                     5.7   0.1            6.1      -0.4      107
+6                     7.1   0.1            7.6      -0.5      107
+7                     7.6   0.5            8.0      -0.4      108
+8                     2.4   0.4            2.9      -0.5      108
+9                     4.5   2.1            7.5      -3.0      108
+10                   13.5   1.1           15.2      -1.7      108
+11                   13.3   1.3           14.2      -0.9      108
+12                    2.6   0.9           12.0      -9.4      109
+13                    5.4   0.5            6.0      -0.6      109
+14                   11.6   0.9           12.1      -0.5      110
+15                   10.3   1.2           10.6      -0.3      110
+16                    8.1   1.1           13.0      -4.9      110
+17                   12.0   1.2           12.5      -0.5      110
+18                    3.1   0.2            9.3      -6.2      111
+19                    4.8   0.9           19.3     -14.5      111
+20                   18.3   0.9           22.9      -4.6      111
+21                    8.0   0.5            9.8      -1.8      112
+22                    5.2   0.2            6.7      -1.5      112
+23                    5.9   0.3            6.4      -0.5      112
+24                    4.3   0.3           13.6      -9.3      114
+25                   10.0   0.8           15.1      -5.1      114
+Records with proximate sum < 95 g or > 105 g per 100 g: 807 
+  By group:
+
+  D   E   L   S 
+  7   1   2 797 
+   food_code                                       food_name water protein  fat
+1       D 26 Margarina, Astra de La Danesa 60% grasa vegetal  34.9     0.0 57.2
+2       D 28       Margarina, Dorina Clásica al 70% de grasa  26.5     0.0 65.4
+3       D 29         Margarina, Dorina Light al 50% de grasa  44.7     0.0 46.2
+4       D 30       Margarina, La Danesa 70% de grasa vegetal  24.5     0.0 66.8
+5       D 32           Margarina, Manty 40% de grasa vegetal  50.6     0.0 36.8
+6       D 34                           Margarina, Swis Light  44.8     0.0 46.1
+7       D 35                    Margarina, Swis 60% de grasa  36.6     0.0 54.1
+8       E 69                  Pescado ractacara, con espinas  74.2    15.4  2.3
+9       L 26                                Pimienta blanca*  11.4    10.4  2.1
+10      L 29                             Vainilla, extracto*  52.6     0.1  0.1
+   carbohydrate_total ash prox_sum pdf_page
+1                 0.0 2.4     94.5       55
+2                 0.0 2.4     94.3       55
+3                 0.0 2.1     93.0       56
+4                 0.0 3.1     94.4       56
+5                 0.0 4.9     92.3       56
+6                 0.0 2.2     93.1       56
+7                 0.0 2.0     92.7       56
+8                 0.0 2.5     94.4       62
+9                68.6 1.6     94.1       86
+10               12.7 0.3     65.8       87
+  food_code stratum        food_name water protein fat carbohydrate_total ash
+1      SP 9       A             Flan  89.3     2.7 3.1               15.2 0.6
+2      SP 9       B             Flan  96.8     0.8 1.0               10.0 0.2
+3     SP 10       A         Gelatina  98.5     1.5 0.0               12.5 0.0
+4     SP 10       B         Gelatina  98.4     1.6 0.0               13.9 0.0
+5     SP 10       C         Gelatina  96.7     2.2 0.0               20.1 0.0
+6     SP 10       D         Gelatina  98.0     2.0 0.0               16.8 0.0
+7     SP 10       E         Gelatina  98.5     1.5 0.0               12.8 0.0
+8     SP 15       B Mazamorra morada  91.5     0.5 0.1               15.7 0.3
+9     SP 15       C Mazamorra morada  98.2     0.5 0.0               14.2 0.3
+  prox_sum pdf_page
+1    110.9      183
+2    108.8      183
+3    112.5      183
+4    113.9      183
+5    119.0      183
+6    116.8      183
+7    112.8      184
+8    108.1      184
+9    113.2      184
+Negative or proximate > 100 g count: 0 
+Duplicate codes in A-U: 0 | Duplicate (code, stratum) in S: 0 
+Identical food_name assigned to multiple distinct food_code values: 4 
+  food_group_code food_code          food_name pdf_page
+1               S     SE 25 Cebiche de pescado      110
+2               S     SS 59 Cebiche de pescado      138
+3               H       H 4     Chicha de jora       79
+4               S     SR 18     Chicha de jora      181
+Records with >35 kcal AND >20% deviation from general Atwater (expected in specific Atwater / alcoholic items / anomalies): 32 
+   food_code stratum                               food_name food_group_code
+1      B 109    <NA>                         Estragón, secos               B
+2      B 113    <NA>             Llampun Cjana "Cjana-cjana"               B
+3        L 2    <NA>                                   Algas               L
+4        L 4    <NA>                   Café grano sin tostar               L
+5       L 22    <NA>    Cushuro o nostoc deshidratada (alga)               L
+6       L 29    <NA>                     Vainilla, extracto*               L
+7       L 38    <NA> Chocolate simple con azúcar (para taza)               L
+8      SE 34       D                     Chicharrón de pollo               S
+9      SE 52       C                       Crema de pimiento               S
+10     SE 73       B                              Pan al ajo               S
+11     SE 78       A                            Papa rellena               S
+12     SE 79       E               Papa rellena con ensalada               S
+13    SE 138       C       Tequeños con crema a la huancaína               S
+14    SE 138       E       Tequeños con crema a la huancaína               S
+15    SE 139       A                  Tequeños con guacamole               S
+16    SE 139       C                  Tequeños con guacamole               S
+17    SE 139       D                  Tequeños con guacamole               S
+18    SE 139       E                  Tequeños con guacamole               S
+19    SE 140       E                       Tequeños de queso               S
+20    SE 142       A                            Wantán frito               S
+21     SS 49       B                Bisteck de res con arroz               S
+22     SS 74       B                      Chicken quesadilla               S
+23    SS 139       A                          Lasagna de res               S
+24    SS 192       C                Picante de cuy con arroz               S
+25    SS 265       C                      Ravioles con carne               S
+26      SP 9       A                                    Flan               S
+27     SP 10       A                                Gelatina               S
+28     SP 10       B                                Gelatina               S
+29     SP 10       C                                Gelatina               S
+30     SP 10       D                                Gelatina               S
+   energy_kcal protein  fat carbohydrate_total carbohydrate_available fiber
+1          269    22.8  7.2               50.2                   42.8   7.4
+2          254    29.5  6.0               36.8                     NA    NA
+3          249    67.8  6.5               15.3                     NA    NA
+4          203    11.7 10.8               68.2                     NA    NA
+5          242    29.0  0.5               46.9                     NA    NA
+6          288     0.1  0.1               12.7                   12.7   0.0
+7          248     3.8 16.8               75.1                     NA    NA
+8          100     2.7  1.6               20.2                    4.8   0.9
+9          108     4.4  4.0               13.9                    4.3   0.3
+10          74     0.3  0.0               20.8                    1.8   0.1
+11          93     5.1  0.7               17.4                    5.4   0.5
+12         135     3.3  6.0               17.6                    2.8   0.2
+13         400    10.8 20.5               41.6                    0.7   1.5
+14         154     5.9  8.3               15.6                    2.9   2.2
+15         350     7.7 21.5               32.6                    1.6   2.8
+16         387    10.2 16.1               50.7                    1.2   3.0
+17         417     8.1 28.0               35.4                    1.9   2.9
+18         455     6.1 36.0               28.7                    1.7   2.3
+19         351     6.7 22.0               35.1                    2.4   4.1
+20         243     6.6  5.2               42.3                   11.5   1.6
+21         130     6.7  2.1               20.7                   11.1   0.0
+22         193    12.2  9.9               14.3                    1.9   1.4
+23         257    10.6  8.2               35.5                    5.0   1.4
+24         170     4.0 11.2               13.9                    1.3   0.1
+25         191     9.8  9.4               16.4                    0.8   0.0
+26         100     2.7  3.1               15.2                    4.3   0.0
+27          56     1.5  0.0               12.5                    0.0   0.0
+28          62     1.6  0.0               13.9                    0.0   0.0
+29          89     2.2  0.0               20.1                    1.1   0.0
+30          75     2.0  0.0               16.8                    0.0   0.0
+   atwater_no_fib min_diff pdf_page
+1             327       58       38
+2             319       65       39
+3             391      142       85
+4             417      214       85
+5             308       66       86
+6              52      236       87
+7             467      219       87
+8              44       54      111
+9              71       37      114
+10              8       65      117
+11             48       44      118
+12             78       56      118
+13            230      166      129
+14            110       40      129
+15            231      114      129
+16            190      191      129
+17            292      119      129
+18            355       95      129
+19            234      108      129
+20            119      121      129
+21             90       40      136
+22            146       45      140
+23            136      118      147
+24            122       48      154
+25            127       64      163
+26             56       44      183
+27              6       50      183
+28              6       56      183
+29             13       76      183
+30              8       67      183
+
+=== DISCREPANCY SUMMARY BY TYPE ===
+                                                                                discrepancy_type
+1                                                         Excel IEEE-754 floating-point artifact
+2                                        Proximate sum deviates from 100 g/100 g (<95 or >105 g)
+3                             Carbohydrate mass-balance discrepancy (total != available + fiber)
+4                                              Energy unit conversion inconsistency (kcal vs kJ)
+5 Large divergence (>35 kcal and >20%) between reported energy_kcal and general Atwater estimate
+6                                             Duplicate food name across distinct official codes
+7                                             Available carbohydrates exceed total carbohydrates
+     n
+1 1167
+2  807
+3  279
+4   55
+5   32
+6    4
+7    2
+Saved data-raw/processed/audit_results.rds successfully.

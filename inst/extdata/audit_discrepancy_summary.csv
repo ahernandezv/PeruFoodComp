@@ -1,0 +1,9 @@
+"discrepancy_type","action_taken","n_records"
+"Proximate sum deviates from 100 g/100 g (<95 or >105 g)","Retained official published values unchanged; flagged in data_validate()",807
+"Excel IEEE-754 floating-point artifact","Rounded to official Table 6 precision (1 decimal places); matches printed PDF exactly",686
+"Excel IEEE-754 floating-point artifact","Rounded to official Table 6 precision (2 decimal places); matches printed PDF exactly",481
+"Carbohydrate mass-balance discrepancy (total != available + fiber)","Retained official published values unchanged; documented in audit log and data_validate()",279
+"Energy unit conversion inconsistency (kcal vs kJ)","Retained official published value unchanged; flagged in data_check_energy() and audit log",55
+"Large divergence (>35 kcal and >20%) between reported energy_kcal and general Atwater estimate","Retained official published energy_kcal; food_energy() differentiates reported vs Atwater-estimated energy",32
+"Duplicate food name across distinct official codes","Preserved both official records and codes intact; food_search() and data_duplicates() surface disambiguating codes and profiles",4
+"Available carbohydrates exceed total carbohydrates","Retained official published values unchanged; flagged in data_validate() and audit log",2

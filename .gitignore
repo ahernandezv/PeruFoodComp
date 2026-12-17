@@ -1,0 +1,10 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rcheck/
+PeruFoodComp_*.tar.gz
+docs/
+inst/doc/
+archivos_fuente/
+data-raw/original/

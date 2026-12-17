@@ -1,0 +1,47 @@
+---
+title: "7. Food Composition Visualization"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{7. Food Composition Visualization}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6.5, fig.height = 4.2, dpi = 96)
+```
+
+## Publication-Ready `ggplot2` Visualizations
+
+All twelve `plot_*()` functions in `PeruFoodComp` return standard `ggplot2` objects styled with `theme_tpca()`, colorblind-accessible Okabe-Ito and Viridis palettes, explicit measurement units, and automatic bibliographic captions attributing the *Tablas Peruanas de Composición de Alimentos 2023* (INS/MINSA/CENAN).
+
+```{r}
+library(PeruFoodComp)
+```
+
+### 1. Single-Food Profile and Macronutrient Energy Share
+
+```{r}
+plot_food("A 1", grams = 100)
+plot_energy(c("A 1", "A 56", "D 7", "E 32", "T 2", "U 3"))
+```
+
+### 2. Multi-Food Comparison, Heatmap, and Polar Profile
+
+```{r}
+andean_foods <- c("A 1", "A 56", "F 29", "T 2", "U 3")
+plot_compare(andean_foods, nutrients = c("protein", "fiber", "iron", "calcium"))
+plot_heatmap(andean_foods)
+plot_radar(c("A 1", "A 56", "A 3"))
+```
+
+### 3. Rankings, Group Distributions, Correlations, and PCA Biplots
+
+```{r}
+plot_rank("iron", n = 10, type = "food")
+plot_density("protein", groups = c("A", "E", "F", "T", "U"))
+plot_correlation(c("protein", "fat", "carbohydrate_total", "fiber", "calcium", "phosphorus", "zinc", "iron"))
+plot_pca(food_pca(c("protein", "fat", "carbohydrate_total", "fiber", "calcium", "phosphorus", "zinc", "iron")))
+```
+
+*Data Source: Tablas Peruanas de Composición de Alimentos 2023 (INS/MINSA/CENAN).*

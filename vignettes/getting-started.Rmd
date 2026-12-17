@@ -1,0 +1,74 @@
+---
+title: "1. Getting Started with PeruFoodComp"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{1. Getting Started with PeruFoodComp}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+## Overview and Primary Data Attribution
+
+`PeruFoodComp` provides standardized, cell-by-cell audited food composition data and analytical tools for the **2023 Peruvian Food Composition Tables** (*Tablas Peruanas de Composición de Alimentos*, 11th digital edition, March 2025; ISBN `978-612-310-178-7`), authored by María Mercedes Reyes García, Víctor Iván Gómez Sánchez Prieto, and Cecilia Mirtha Espinoza Barrientos at the Centro Nacional de Alimentación, Nutrición y Vida Saludable (CENAN), Instituto Nacional de Salud (INS), Ministerio de Salud del Perú (MINSA).
+
+> **Attribution & Institutional Independence:** `PeruFoodComp` is an independent scientific software implementation developed by Akram Hernández-Vásquez. Authorship of the primary nutritional data belongs exclusively to the original INS/MINSA/CENAN authors. Always cite both the primary data source and the software package:
+
+```{r}
+library(PeruFoodComp)
+
+food_citation("both")
+```
+
+## Core Datasets Included in `PeruFoodComp`
+
+The package distributes eight validated, cross-referenced R objects:
+
+| Object | Description | Dimensions |
+|---|---|---|
+| `tpca2023` | Complete validated composition table (1,125 foods + 1,103 preparation records) | 2,228 rows x 36 cols |
+| `tpca_foods` | Catalog of individual Peruvian foods (Groups A--U) | 1,125 rows x 13 cols |
+| `tpca_preparations` | Catalog of unique prepared dishes (Group S) | 567 rows x 13 cols |
+| `tpca_groups` | Official classification of the 15 food/preparation groups | 15 rows x 12 cols |
+| `tpca_components` | Bilingual dictionary of the 22 nutritional components & FAO/INFOODS tags | 22 rows x 23 cols |
+| `tpca_metadata` | Verified bibliographic, ISBN, checksum, and attribution metadata | Named list (17 items) |
+| `tpca_atwater` | Specific Atwater energy conversion factors (TPCA Table 4, p. 8) | 27 rows x 11 cols |
+| `tpca_conversion` | Kjeldahl nitrogen-to-protein (Table 5) and nutritional conversion factors | 21 rows x 9 cols |
+
+## Quick Workflow Example
+
+### 1. Accent-Insensitive Food Search and Code Lookup
+
+```{r}
+# Search native Andean grains without worrying about accents or capitalization
+food_search("kiwicha", groups = "A", limit = 5)[, c("food_code", "food_name_clean", "energy_kcal", "protein", "iron")]
+
+# Retrieve exact records by official TPCA code
+food_get(c("A 1", "A 56", "F 29"))[, c("food_code", "food_name_clean", "energy_kcal", "protein", "iron", "calcium")]
+```
+
+### 2. Calculate Nutrients for an Edible Portion
+
+```{r}
+# Nutrients contributed by 75 g of cooked chicken blood ("sangrecita", F 29)
+food_calculate("F 29", grams = 75, nutrients = c("energy_kcal", "protein", "iron", "zinc"))
+```
+
+### 3. Compare Foods on Weight or Isoenergetic Basis
+
+```{r}
+food_compare(
+  foods = c("A 1", "A 56", "A 3"),
+  nutrients = c("energy_kcal", "protein", "fiber", "iron", "calcium"),
+  basis = "100g"
+)
+```
+
+### 4. Launch the Interactive Dashboard
+
+```r
+run_dashboard()
+```

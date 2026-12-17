@@ -1,0 +1,66 @@
+---
+title: "2. Exploring Peruvian Food Composition Data"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{2. Exploring Peruvian Food Composition Data}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+## Structure of the 2023 Peruvian Food Composition Tables
+
+```{r}
+library(PeruFoodComp)
+```
+
+The TPCA 2023 database comprises **14 individual food groups** (`A` through `U`, totaling 1,125 foods expressed per 100 g of edible portion) and **Group S** (*Alimentos preparados*, comprising 567 unique dish codes across 1,103 records stratified by socioeconomic strata `A`--`E` from the INEI-CENAN ENCONUT survey and 53 laboratory-analyzed preparations):
+
+```{r}
+food_groups()[, c("food_group_code", "food_group", "food_group_en", "n_unique_codes", "n_records")]
+```
+
+## Inspecting Nutritional Components and FAO/INFOODS Identifiers
+
+All 22 published components are mapped to FAO/INFOODS tagnames, units, and official decimal precision (Tables 3 and 6 of TPCA 2023):
+
+```{r}
+nutrient_info()[, c("variable_name", "spanish_name", "unit_display", "decimal_places", "infoods_tagname", "pct_reported_total")]
+```
+
+## Searching with Diacritic Tolerance and Approximate Matching
+
+`food_search()` normalizes Spanish accents/tildes (`á`, `é`, `í`, `ó`, `ú`, `ñ`, `ü`) and never silently selects ambiguous items:
+
+```{r}
+# Searching without tildes ("aji charapita", "platano") finds exact official Spanish records
+food_search("aji charapita")[, c("food_code", "food_name_clean", "match_type", "vitamin_c", "carotene_equivalents")]
+
+# Approximate (fuzzy) search surfaces candidates transparently with match scores
+food_search("kinua", groups = "A", fuzzy = TRUE, max_distance = 0.25, limit = 6)[, c("food_code", "food_name_clean", "match_type", "match_score")]
+```
+
+## Multi-Criteria Nutritional Filtering
+
+Use `food_filter()` with tidy expressions or programmatic range constraints:
+
+```{r}
+# Peruvian foods with >= 8 mg iron and >= 12 g protein per 100 g
+rich_fe <- food_filter(iron >= 8, protein >= 12, type = "food")
+head(rich_fe[, c("food_code", "food_name_clean", "food_group_code", "protein", "iron", "zinc")], 10)
+```
+
+## Consulting Prepared Foods and Socioeconomic Strata (Group S)
+
+```{r}
+# Catalog view of Entradas (SE)
+head(food_preparations(subgroup = "SE", detail = "catalog")[, c("food_code", "food_name_clean", "n_strata", "strata_available")], 6)
+
+# Comparing Aguadito de pollo (SE 1) across socioeconomic strata A-E
+food_get("SE 1")[, c("record_id", "food_name_clean", "stratum", "energy_kcal", "protein", "sodium")]
+```
+
+*Data Source: Tablas Peruanas de Composición de Alimentos 2023 (INS/MINSA/CENAN).*
