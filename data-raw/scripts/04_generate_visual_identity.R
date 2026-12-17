@@ -224,15 +224,10 @@ make_favicon_svg <- function() {
   )
 }
 
-writeLines(make_hex_svg(FALSE),        "man/figures/logo.svg", useBytes = TRUE)
-writeLines(make_hex_svg(TRUE),         "man/figures/logo-dark.svg", useBytes = TRUE)
-writeLines(make_horizontal_svg(FALSE), "man/figures/logo-horizontal.svg", useBytes = TRUE)
-writeLines(make_horizontal_svg(TRUE),  "man/figures/logo-horizontal-dark.svg", useBytes = TRUE)
-writeLines(make_favicon_svg(),         "man/figures/favicon.svg", useBytes = TRUE)
+writeLines(make_hex_svg(FALSE), "man/figures/logo.svg", useBytes = TRUE)
+file.copy("man/figures/logo.svg", "inst/shiny/www/logo.svg", overwrite = TRUE)
+if (file.exists("man/figures/logo.png")) {
+  file.copy("man/figures/logo.png", "inst/shiny/www/logo.png", overwrite = TRUE)
+}
 
-file.copy("man/figures/logo.svg",            "inst/shiny/www/logo.svg", overwrite = TRUE)
-file.copy("man/figures/logo-dark.svg",       "inst/shiny/www/logo-dark.svg", overwrite = TRUE)
-file.copy("man/figures/logo-horizontal.svg", "inst/shiny/www/logo-horizontal.svg", overwrite = TRUE)
-file.copy("man/figures/favicon.svg",         "inst/shiny/www/favicon.svg", overwrite = TRUE)
-
-cat("Updated all SVG logos (without year; English subtitle 'Peruvian Food Composition Data').\n")
+cat("Updated primary logo.svg and synced logo assets to inst/shiny/www/.\n")

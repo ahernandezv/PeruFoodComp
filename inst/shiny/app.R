@@ -170,7 +170,7 @@ ui <- bslib::page_navbar(
   theme = app_theme,
   window_title = "PeruFoodComp Explorer | Peruvian Food Composition Data",
   header = tags$head(
-    tags$link(rel = "icon", type = "image/png", href = "favicon.png")
+    tags$link(rel = "icon", type = "image/png", href = "logo.png")
   ),
   footer = footer_banner,
 

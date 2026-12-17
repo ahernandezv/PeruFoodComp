@@ -38,7 +38,7 @@ El proyecto cumple rigurosamente con los estándares internacionales de ingenier
 - **Entregables de auditoría (`audit/`):** `audit_report.html` (y fuente `audit_report.Rmd`), `audit_summary.xlsx`, `data_discrepancies.csv`, `data_dictionary.xlsx`, `data_processing_log.csv`.
 - **Código fuente R (`R/`):** `PeruFoodComp-package.R`, `data.R`, `utils-internal.R`, `food_query.R`, `food_calculate.R`, `food_compare.R`, `recipe_analysis.R`, `dietary_intake.R`, `food_stats.R`, `plots.R`, `data_quality.R`, `run_dashboard.R`.
 - **Atribución, datos externos y Shiny (`inst/`):** `inst/CITATION`, `inst/ATTRIBUTION`, `inst/COPYRIGHTS`, `inst/extdata/audit_discrepancy_summary.csv`, `inst/extdata/audit_flagged_records.csv`, `inst/shiny/app.R`, `inst/shiny/www/*`.
-- **Manuales `.Rd` e identidad visual (`man/`):** 60 archivos `.Rd` y `man/figures/` (`logo.svg`, `logo.png`, `logo-dark.svg`, `logo-dark.png`, `logo-horizontal.svg`, `logo-horizontal.png`, `logo-horizontal-dark.svg`, `logo-horizontal-dark.png`, `favicon.svg`, `favicon.png`, `README-readme-rank-iron-1.png`).
+- **Manuales `.Rd` e identidad visual (`man/`):** 60 archivos `.Rd` y `man/figures/` (`logo.png`, `logo.svg`, `README-readme-rank-iron-1.png`).
 - **Viñetas (`vignettes/`):** 11 archivos `.Rmd` (10 en inglés + `guia-rapida-es.Rmd`).
 - **Pruebas (`tests/`):** `tests/testthat.R` y 5 archivos modulares en `tests/testthat/`.
 - **Sitio web (`docs/`):** 90 páginas HTML e índices generados por `pkgdown::build_site()`.
