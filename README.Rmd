@@ -20,7 +20,7 @@ knitr::opts_chunk$set(
 
 **Peruvian Food Composition Data and Analysis Tools**
 
-`PeruFoodComp` provides standardized, cell-by-cell audited food composition data from the **2023 Peruvian Food Composition Tables** (*Tablas Peruanas de Composición de Alimentos*, 11th digital edition, March 2025; ISBN `978-612-310-178-7`), along with tools for accent-insensitive food searching, multi-basis nutrient and energy calculation, multivariate food comparison, recipe formulation, 24-hour recall and epidemiological dietary intake estimation, publication-ready `ggplot2` visualizations, data quality auditing, and interactive bilingual (`ES`/`EN`) exploration via the **PeruFoodComp Explorer** Shiny dashboard.
+`PeruFoodComp` provides standardized and documented food composition data from the **2023 Peruvian Food Composition Tables** (*Tablas Peruanas de Composición de Alimentos*, 11th digital edition, March 2025; ISBN `978-612-310-178-7`), along with tools for accent-insensitive food searching, multi-basis nutrient and energy calculation, multivariate food comparison, recipe formulation, 24-hour recall and epidemiological dietary intake estimation, publication-ready `ggplot2` visualizations, data quality assessment, and interactive bilingual (`ES`/`EN`) exploration via the **PeruFoodComp Explorer** Shiny dashboard.
 
 ---
 
