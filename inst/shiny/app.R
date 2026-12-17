@@ -163,14 +163,14 @@ register_fig_downloads <- function(output, prefix, plot_reactive, filename_base,
 ui <- bslib::page_navbar(
   id = "main_nav",
   title = span(
-    tags$img(src = "favicon.svg", height = "28px", style = "margin-right:8px; vertical-align:middle;"),
+    tags$img(src = "logo.png", height = "34px", style = "margin-right:8px; vertical-align:middle;"),
     tags$strong("PeruFoodComp"),
-    tags$span(" Explorer", style = "color:#E09F3E; font-weight:600;")
+    tags$span(" Explorer", style = "color:#0E7C82; font-weight:600;")
   ),
   theme = app_theme,
-  window_title = "PeruFoodComp Explorer | TPCA 2023",
+  window_title = "PeruFoodComp Explorer | Peruvian Food Composition Data",
   header = tags$head(
-    tags$link(rel = "icon", type = "image/svg+xml", href = "favicon.svg")
+    tags$link(rel = "icon", type = "image/png", href = "favicon.png")
   ),
   footer = footer_banner,
 
