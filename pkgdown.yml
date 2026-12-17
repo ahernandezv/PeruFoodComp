@@ -1,0 +1,16 @@
+pandoc: '3.10'
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  attribution-methodology: attribution-methodology.html
+  data-quality: data-quality.html
+  dietary-intake: dietary-intake.html
+  exploring-data: exploring-data.html
+  getting-started: getting-started.html
+  guia-rapida-es: guia-rapida-es.html
+  nutrient-analysis: nutrient-analysis.html
+  nutritional-epidemiology: nutritional-epidemiology.html
+  perufoodcomp-explorer: perufoodcomp-explorer.html
+  recipe-analysis: recipe-analysis.html
+  visualization: visualization.html
+last_built: 2026-12-17T06:31Z
